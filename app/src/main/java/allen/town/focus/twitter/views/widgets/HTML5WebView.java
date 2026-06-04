@@ -16,6 +16,8 @@ package allen.town.focus.twitter.views.widgets;
  */
 
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.widget.Toast;
 import android.net.Uri;
 import android.webkit.*;
 import android.app.Activity;
@@ -181,7 +183,11 @@ public class HTML5WebView extends WebView {
                 Uri weburi;
                 weburi = Uri.parse(url);
                 Intent launchBrowser = new Intent(Intent.ACTION_VIEW, weburi);
-                getContext().startActivity(launchBrowser);
+                try {
+                    getContext().startActivity(launchBrowser);
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(getContext(), "No app found to open this link", Toast.LENGTH_SHORT).show();
+                }
             } else {
                 view.loadUrl(url);
             }
